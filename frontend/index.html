@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Backup System | Dashboard</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>SmartBackup</h2>
+                <p>Backup & Restore System</p>
+            </div>
+
+            <nav class="navigation">
+
+                
+            <nav class="navigation">
+
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+
+                <a href="#" class="nav-link" data-page="create-backup">Create Backup</a>
+
+                <a href="#" class="nav-link" data-page="schedule-backup">Schedule Backup</a>
+
+                <a href="#" class="nav-link" data-page="backup-history">Backup History</a>
+
+                <a href="#" class="nav-link" data-page="file-changes">File Changes</a>
+
+                <a href="#" class="nav-link" data-page="restore-backup">Restore Backup</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Incremental Backup</p>
+                <span>Linux Backup Management</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageDescription">Welcome to your backup management system.</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Backend Connected
+                </div>
+            </header>
+    
+
+<div id="pageContent">
+
+    <!-- Dashboard Page -->
+    <section id="dashboardPage" class="page-section">
+
+        <!-- Statistics Cards -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <h3>Total Backups</h3>
+                <p class="stat-number" id="totalBackups">0</p>
+                <span>All backup records</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Successful Backups</h3>
+                <p class="stat-number success" id="successfulBackups">0</p>
+                <span>Completed successfully</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Failed Backups</h3>
+                <p class="stat-number danger" id="failedBackups">0</p>
+                <span>Failed operations</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Storage Used</h3>
+                <p class="stat-number" id="storageUsed">0 GB</p>
+                <span>Backup storage</span>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+
+            <div class="action-buttons">
+                <button id="createBackupBtn">+ Create New Backup</button>
+                <button id="scheduleBackupBtn">Schedule Backup</button>
+                <button id="restoreBackupBtn">Restore Backup</button>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity">
+
+            <div class="section-heading">
+                <h2>Recent Backup Activity</h2>
+                <a href="#" data-page="backup-history">View All</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Backup ID</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="backupTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No backup records available yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- Create Backup Page -->
+    <section id="createBackupPage" class="page-section" hidden>
+
+        <div class="quick-actions">
+
+            <h2>Create New Backup</h2>
+
+            <p>Select the directory you want to back up and configure its destination.</p>
+
+            <form id="backupForm">
+
+                <label for="sourcePath">Source Directories (one path per line, maximum 3)</label>
+                <textarea
+                     id="sourcePath"
+                     rows="3"
+                     placeholder="/home/ishu/Documents&#10;/home/ishu/Pictures&#10;/home/ishu/Downloads"
+                    required
+                ></textarea>
+
+                <label for="backupType">Backup Type</label>
+                <select id="backupType" required>
+                    <option value="full">Full Backup</option>
+                    <option value="incremental">Incremental Backup</option>
+                </select>
+
+                <label for="destinationType">Destination Type</label>
+                <select id="destinationType" required>
+                    <option value="local">Local Backup</option>
+                    <option value="remote">Remote Backup (SSH)</option>
+                </select>
+
+                <div id="remoteFields" hidden>
+
+                    <label for="remoteHost">Remote IP / Hostname</label>
+                    <input
+                        type="text"
+                        id="remoteHost"
+                        placeholder="192.168.1.100"
+                    >
+
+                    <label for="remoteUsername">Remote Username</label>
+                    <input
+                        type="text"
+                        id="remoteUsername"
+                        placeholder="username"
+                    >
+
+                </div>
+
+                <label for="destinationPath">Destination Directory</label>
+                <input
+                    type="text"
+                    id="destinationPath"
+                    placeholder="/home/ishu/backups"
+                    required
+                >
+
+                <button type="submit">Start Backup</button>
+
+            </form>
+
+            <p id="backupMessage" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+<section id="scheduleBackupPage" class="page-section" hidden>
+
+    <div class="content-card">
+        <h2>Create Backup Schedule</h2>
+        <p>Configure when your backups should run automatically.</p>
+
+        <form id="scheduleForm">
+
+            <label for="scheduleSource">Source Directory</label>
+            <input
+                type="text"
+                id="scheduleSource"
+                placeholder="/home/ishu/Documents"
+                required
+            >
+
+            <label for="scheduleDestinationType">Destination Type</label>
+            <select id="scheduleDestinationType" required>
+                <option value="local">Local Backup</option>
+                <option value="remote">Remote Backup</option>
+            </select>
+
+            <div id="scheduleRemoteFields" hidden>
+                <label for="scheduleRemoteHost">Remote IP / Hostname</label>
+                <input
+                    type="text"
+                    id="scheduleRemoteHost"
+                    placeholder="192.168.1.100"
+                >
+
+                <label for="scheduleRemoteUsername">Remote Username</label>
+                <input
+                    type="text"
+                    id="scheduleRemoteUsername"
+                    placeholder="username"
+                >
+            </div>
+
+            <label for="scheduleDestination">Destination Path</label>
+            <input
+                type="text"
+                id="scheduleDestination"
+                placeholder="/home/ishu/backups"
+                required
+            >
+
+            <label for="scheduleFrequency">Backup Frequency</label>
+            <select id="scheduleFrequency" required>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+
+            <label for="scheduleDate">Start Date</label>
+            <input type="date" id="scheduleDate" required>
+
+            <label for="scheduleTime">Backup Time</label>
+            <input type="time" id="scheduleTime" required>
+
+            <button type="submit">Save Schedule</button>
+
+            <p id="scheduleMessage"></p>
+
+        </form>
+    </div>
+
+</section>
+
+
+<section id="backupHistoryPage" class="page-section" hidden>
+
+    <div class="content-card">
+        <h2>Backup History</h2>
+        <p>View your previous backup versions and their details.</p>
+
+        <div class="table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Backup ID</th>
+                        <th>Source Directory</th>
+                        <th>Backup Type</th>
+                        <th>Date & Time</th>
+                        <th>Backup Size</th>
+                        <th>Changed Files</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="7" class="empty-history">
+                            No backup records available yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="historyMessage">
+            Backup records will appear here after backups are created.
+        </p>
+    </div>
+
+</section>
+
+
+
+<!-- File Changes Page -->
+<section id="fileChangesPage" class="page-section" hidden>
+
+    <div class="content-card">
+
+        <h2>File Changes</h2>
+        <p>Track files added, modified, deleted or unchanged during backups.</p>
+
+        <!-- Select Backup Version -->
+        <label for="changesBackupSelect">Select Backup Version</label>
+        <select id="changesBackupSelect">
+            <option value="">Loading backup versions...</option>
+        </select>
+
+        <p id="changesMessage">
+            Select a backup version to view its file changes.
+        </p>
+
+        <!-- Change Summary -->
+        <div class="change-summary">
+
+            <div class="change-box added">
+                <h3 id="addedCount">0</h3>
+                <p>Added Files</p>
+            </div>
+
+            <div class="change-box modified">
+                <h3 id="modifiedCount">0</h3>
+                <p>Modified Files</p>
+            </div>
+
+            <div class="change-box deleted">
+                <h3 id="deletedCount">0</h3>
+                <p>Deleted Files</p>
+            </div>
+
+            <div class="change-box unchanged">
+                <h3 id="unchangedCount">0</h3>
+                <p>Unchanged Files</p>
+            </div>
+
+        </div>
+
+        <!-- File Changes Table -->
+        <div class="table-container">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>File Path</th>
+                        <th>Change Type</th>
+                        <th>Last Modified</th>
+                    </tr>
+                </thead>
+
+                <tbody id="fileChangesTableBody">
+                    <tr>
+                        <td colspan="4" class="empty-history">
+                            Select a backup version to view changes.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Files in Selected Backup -->
+        <h3>Files in Selected Backup</h3>
+
+        <div class="table-container">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>File Path</th>
+                        <th>File Size</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="backupFilesTableBody">
+                    <tr>
+                        <td colspan="2">
+                            Select a backup version to view its files.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+            <div class="file-preview-section">
+    <h3>File Preview</h3>
+    <p id="filePreviewMessage">
+        Select a file and click Preview to view its contents.
+    </p>
+    <pre id="backupFilePreview">No file selected.</pre>
+</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section id="restoreBackupPage" class="page-section" hidden>
+
+    <div class="content-card">
+        <h2>Restore Backup</h2>
+        <p>Select a previous backup version and restore it to your chosen destination.</p>
+
+        <form id="restoreForm">
+
+            <label for="restoreBackupVersion">Select Backup Version</label>
+            <select id="restoreBackupVersion" required>
+                <option value="">Select a backup version</option>
+            </select>
+
+            <label for="restoreDestination">Restore Destination</label>
+            <input
+                type="text"
+                id="restoreDestination"
+                placeholder="/home/ishu/restored-files"
+                required
+            >
+
+            <div class="restore-warning">
+                <strong>Important:</strong>
+                Select the correct backup version before restoring.
+            </div>
+
+            <button type="submit">Restore Selected Backup</button>
+
+            <p id="restoreMessage"></p>
+
+        </form>
+    </div>
+
+</section>
+
+
+</div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript File -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
